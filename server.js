@@ -11,7 +11,7 @@ io.on("connection", (socket) => {
   console.log(`a user connected ${socket.id}`);
   socket.on("clientMessage", (msg) => {
     console.log("recieved message form client", msg);
-    socket.emit("message", `Server recieved your message: ${msg}`);
+    socket.broadcast.emit("message", `Server recieved your message: ${msg}`);
   });
 
   socket.emit(
